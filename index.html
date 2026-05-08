@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat guiado</title>
+</head>
+<body>
+
+<h2>Chat</h2>
+
+<div id="chat"></div>
+
+<input id="input" placeholder="Digite aqui">
+<button onclick="enviar()">Enviar</button>
+
+<script>
+let etapa = 0;
+let nome = "";
+
+function adicionar(texto, origem) {
+    let div = document.getElementById("chat");
+    div.innerHTML += `<p><b>${origem}:</b> ${texto}</p>`;
+}
+
+function enviar() {
+    let input = document.getElementById("input");
+    let resposta = input.value;
+    input.value = "";
+
+    adicionar(resposta, "eu");
+
+    if (etapa === 0) {
+        nome = resposta;
+        adicionar("vi que voçe digitou, " + nome + ". Qual é seu nome ?", "sistema");
+        etapa = 1;
+    } 
+    else if (etapa === 1) {
+        adicionar("seja bem vindo ao site sr " + resposta + " . fique avontade.", "sistema");
+        adicionar("qual sua idade ?.", "sistema");
+        etapa = 2;
+    } 
+    else {
+        adicionar("uma idade boa ainda. esta foi so uma demonstração de um futuro assistente virtual.", "sistema");
+    }
+}
+</script>
+
+</body>
+</html>
